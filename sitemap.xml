@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://viniciusti95.github.io/portifolio/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://viniciusti95.github.io/portifolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viniciusti95.github.io/portifolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://viniciusti95.github.io/portifolio/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://viniciusti95.github.io/portifolio/en/"/>
+  </url>
+  <url>
+    <loc>https://viniciusti95.github.io/portifolio/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://viniciusti95.github.io/portifolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viniciusti95.github.io/portifolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://viniciusti95.github.io/portifolio/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://viniciusti95.github.io/portifolio/en/"/>
+  </url>
+  <url>
+    <loc>https://viniciusti95.github.io/portifolio/es/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://viniciusti95.github.io/portifolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viniciusti95.github.io/portifolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://viniciusti95.github.io/portifolio/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://viniciusti95.github.io/portifolio/en/"/>
+  </url>
+</urlset>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viniciusti95.github.io/portifolio/sitemap.xml

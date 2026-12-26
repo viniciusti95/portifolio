@@ -176,6 +176,70 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
 .lang{flex:none}
 @media (max-width:520px){.nav .in{gap:.8rem}.nav .logo{font-size:.8rem;gap:.5rem}.lang a{padding:.4rem .5rem}}
 @media (max-width:400px){.nav .logo>span{display:none}}
+
+/* ---- layout: projetos em 3 colunas, atuação em 2, títulos com respiro para a barra fixa */
+h2[id]{scroll-margin-top:5rem}
+.pj{grid-template-columns:1fr}
+@media (min-width:940px){.pj{grid-template-columns:repeat(3,1fr)}.pjc h3{font-size:1.15rem}}
+.skl{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.skl .card{display:grid;grid-template-columns:2rem 1fr;column-gap:1rem;row-gap:.3rem;align-content:start}
+.skl .card svg{grid-row:1 / span 2;margin:.1rem 0 0}
+.skl .card h3,.skl .card p{grid-column:2}
+/* ---- terminal */
+.diagram.term{padding:0;font-family:var(--mono)}
+.term-bar{display:flex;align-items:center;gap:.4rem;padding:.65rem .9rem;border-bottom:1px solid var(--line);color:var(--muted);font:500 .75rem var(--mono)}
+.term-bar i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.term-bar span{margin-left:.5rem}
+.term-body{padding:1rem 1.1rem 1.2rem;font:500 .78rem/1.75 var(--mono);color:var(--ink)}
+.ln{display:block;width:fit-content;max-width:100%;white-space:pre-wrap}
+.ln.c::before{content:"$ ";color:var(--a1)}
+.ln.o{color:var(--muted);margin-bottom:.35rem}
+.ln.o+.ln.o{margin-top:-.35rem}
+.ln.last{color:var(--ink)}
+.cur{display:inline-block;width:.55em;height:1.05em;margin-left:.2em;background:var(--a1);vertical-align:-.18em;animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.ln.a{animation:type var(--t) steps(var(--n),end) var(--d) backwards}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.ln.a,.cur{animation:none}}
+@media (max-width:520px){.term-body{font-size:.7rem}}
+/* ---- relógios */
+.clocks{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin-top:1.3rem;font:500 .8rem var(--mono);color:var(--muted)}
+.clocks::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 25%,transparent)}
+.clk b{font-weight:600;color:var(--ink)}
+.clk .t{color:var(--a1);font-variant-numeric:tabular-nums}
+/* ---- índice lateral (só em telas largas) */
+.rail{display:none}
+@media (min-width:1320px){
+  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);left:calc(50% - 646px);width:150px;z-index:10}
+  .rail ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .rail a{display:block;padding:.35rem 0 .35rem .9rem;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);font:500 .78rem var(--mono);text-decoration:none}
+  .rail a:hover{color:var(--ink)}
+  .rail a[aria-current]{color:var(--a1);border-left-color:var(--a1)}
+}
+/* ---- linha do tempo vertical com progresso */
+.log{position:relative;padding-left:1.6rem}
+.log::before,.log::after{content:"";position:absolute;left:5px;top:.6rem;width:2px;border-radius:2px}
+.log::before{bottom:.6rem;background:var(--line)}
+.log::after{height:calc((100% - 1.2rem)*var(--p,1));background:var(--a1)}
+.log li{position:relative;border-left:1px solid var(--line)}
+.log li::before{content:"";position:absolute;left:-1.6rem;top:1.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--a1)}
+/* ---- impressão: vira um currículo limpo (botão "Baixar PDF") */
+@media print{
+  @page{margin:14mm}
+  :root{--bg:#fff;--surface:#fff;--ink:#111827;--muted:#374151;--line:#d1d5db;--a1:#0a6b5c;--a2:#7a5200;--grid:transparent;color-scheme:light}
+  html{font-size:11px}
+  body{background:#fff;background-image:none;color:#111}
+  .nav,.rail,.skip,.diagram,.clocks,.btns,.lang,.tgl,.quote,.cur,section[aria-labelledby="how"],section[aria-labelledby="certs"]{display:none!important}
+  .hero{grid-template-columns:1fr;padding:0 0 1rem}
+  .who{font-size:1.7rem;color:#000;margin-top:.5rem}
+  .big{font-size:1.1rem;margin-bottom:.6rem}
+  h2{break-after:avoid}
+  .pjc,.card,.log li{break-inside:avoid;box-shadow:none}
+  .pj{grid-template-columns:repeat(3,1fr)}
+  .skl{grid-template-columns:repeat(2,1fr)}
+  .log{--p:1!important}
+  h2{margin-top:1.6rem}
+}
 </style>
 </head>
 <body>
@@ -189,7 +253,7 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
   <div class="lang" role="group" aria-label="Idioma"><a href="../en/index.html" hreflang="en" lang="en" title="English">EN</a><a href="../index.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="index.html" hreflang="es" lang="es" title="Español" aria-current="page">ES</a></div>
   <button class="tgl" type="button" aria-label="Alternar entre tema claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </div></nav>
-<div class="wrap"><main id="main">
+<nav class="rail" aria-label="En esta página"><ul><li><a href="#about">Sobre mí</a></li><li><a href="#pj">Proyectos</a></li><li><a href="#skills">En qué trabajo</a></li><li><a href="#how">Cómo trabajo</a></li><li><a href="#exp">Trayectoria</a></li><li><a href="#edu">Formación</a></li><li><a href="#ct">Contacto</a></li></ul></nav><div class="wrap"><main id="main">
 
   <header class="hero">
     <div>
@@ -199,22 +263,11 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
       <div class="btns">
         <a class="btn pri" href="https://www.linkedin.com/in/vinicius-ferreira-81807a165/" target="_blank" rel="noopener">LinkedIn</a>
         <button class="btn sec cp" type="button" data-copy="vinyplis@gmail.com">Copiar correo</button>
+        <button class="btn sec pdf" type="button" title="Abre la impresión: elige Guardar como PDF">Descargar PDF</button>
       </div>
+      <div class="clocks" role="group" aria-label="Hora local ahora"><span class="clk" data-tz="America/Campo_Grande"><b>Campo Grande</b> <span class="t">--:--</span></span><span class="clk" data-tz="Europe/Lisbon"><b>Lisboa</b> <span class="t">--:--</span></span><span class="clk" data-tz="Europe/Madrid"><b>Madrid</b> <span class="t">--:--</span></span></div>
     </div>
-    <div class="diagram">
-      <svg viewBox="0 0 560 230" role="img" aria-label="Personas, procesos y tecnología convergen en la TI y entregan valor al negocio">
-        <path class="wire" d="M130 40 C190 40 200 115 250 115"/>
-        <path class="wire" d="M130 115 L250 115"/>
-        <path class="wire" d="M130 190 C190 190 200 115 250 115"/>
-        <path class="wire" d="M330 115 L420 115"/>
-        <g class="node"><rect x="20" y="20" width="110" height="40" rx="10"/><text x="75" y="46">Personas</text></g>
-        <g class="node"><rect x="20" y="95" width="110" height="40" rx="10"/><text x="75" y="121">Procesos</text></g>
-        <g class="node"><rect x="20" y="170" width="110" height="40" rx="10"/><text x="75" y="196">Tecnología</text></g>
-        <g class="node core"><rect x="250" y="90" width="80" height="50" rx="12"/><text x="290" y="121">TI</text></g>
-        <g class="node"><rect x="420" y="90" width="120" height="50" rx="12"/><text x="480" y="121">Negocio</text></g>
-      </svg>
-      <p class="cap">La TI como orquestadora entre personas, procesos y tecnología.</p>
-    </div>
+    <div class="diagram term" role="group" aria-label="Resumen del perfil en formato de terminal"><div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>vinicius@campo-grande:~</span></div><div class="term-body"><div class="ln c">whoami</div><div class="ln o">vinicius.ferreira · Encargado de TI</div><div class="ln c a" style="--n:16;--t:0.25s;--d:0.3s">areas --listar</div><div class="ln o a" style="--n:52;--t:0.57s;--d:0.63s">servidores · redes · enlaces · seguridad · telefonía</div><div class="ln o a" style="--n:54;--t:0.59s;--d:1.28s">dashboards · SLA · gobernanza · transformación digital</div><div class="ln c a" style="--n:23;--t:0.25s;--d:1.95s">proyectos --recientes</div><div class="ln o a" style="--n:50;--t:0.55s;--d:2.28s">campana-erp · juego-de-memoria · gestion-de-flotas</div><div class="ln c a" style="--n:45;--t:0.49s;--d:2.91s">ti --orquestar personas procesos tecnologia</div><div class="ln o last a" style="--n:44;--t:0.48s;--d:3.48s">→ negocio funcionando hoy, listo para mañana<span class="cur" aria-hidden="true"></span></div></div></div>
   </header>
 
   <section aria-labelledby="about">
@@ -262,8 +315,8 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
 
   <section aria-labelledby="skills">
     <h2 id="skills">En qué trabajo</h2>
-    <div class="grid">
-      <div class="card wide">
+    <div class="grid skl">
+      <div class="card">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
         <h3>Infraestructura de TI</h3>
         <p>Servidores, redes, enlaces, seguridad, telefonía, sistemas y equipos de varias unidades de la empresa.</p>
@@ -288,7 +341,7 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
         <h3>Proveedores y SLA</h3>
         <p>Gestión de proveedores de tecnología, contratos, servicios y niveles de servicio.</p>
       </div>
-      <div class="card wide">
+      <div class="card">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <h3>Datos, innovación y transformación digital</h3>
         <p>Dashboards y procesos orientados por datos, y apoyo a las áreas del negocio en la búsqueda de innovación.</p>
@@ -328,21 +381,6 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Definir prioridades</h3><p>Equilibro demandas, costos, seguridad y proveedores para decidir qué va primero.</p></div>
     <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Estructurar procesos</h3><p>Defino procesos, políticas y controles para que cada solución perdure.</p></div>
     <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><h3>Entregar y mejorar</h3><p>Convierto las necesidades en soluciones prácticas, hago seguimiento de los resultados y sigo mejorando.</p></div>
-  </section>
-
-  <section aria-labelledby="stack">
-    <h2 id="stack">Áreas en las que trabajo</h2>
-    <ul class="dom">
-      <li>Servidores</li>
-      <li>Redes</li>
-      <li>Links</li>
-      <li>Seguridad</li>
-      <li>Telefonía</li>
-      <li>Dashboards</li>
-      <li>SLAs</li>
-      <li>Gobernanza de TI</li>
-      <li>Transformación digital</li>
-    </ul>
   </section>
 
   <section aria-labelledby="exp">
@@ -466,6 +504,30 @@ button.btn{font:600 1rem var(--body);cursor:pointer}
   if(dg&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
     dg.addEventListener("pointermove",function(e){var b=dg.getBoundingClientRect();dg.style.setProperty("--mx",(e.clientX-b.left)+"px");dg.style.setProperty("--my",(e.clientY-b.top)+"px");});
   }
+
+  var each=function(l,f){Array.prototype.forEach.call(l,f);};
+  var clk=document.querySelectorAll(".clk");
+  function tick(){
+    var lg=r.lang||"pt-BR";
+    each(clk,function(c){
+      try{c.querySelector(".t").textContent=new Intl.DateTimeFormat(lg,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:c.getAttribute("data-tz")}).format(new Date());}catch(e){}
+    });
+  }
+  if(clk.length){tick();setInterval(tick,15000);}
+  each(document.querySelectorAll(".pdf"),function(b){b.addEventListener("click",function(){window.print();});});
+  var rail=document.querySelectorAll(".rail a"),heads=[],map={},tl=document.querySelector(".log"),ticking=false;
+  each(rail,function(a){var id=a.getAttribute("href").slice(1),h=document.getElementById(id);if(h){heads.push(h);map[id]=a;}});
+  function onScroll(){
+    ticking=false;
+    var y=window.innerHeight*0.35,cur=null;
+    each(heads,function(h){if(h.getBoundingClientRect().top<=y)cur=h.id;});
+    each(rail,function(a){a.removeAttribute("aria-current");});
+    if(cur&&map[cur])map[cur].setAttribute("aria-current","location");
+    if(tl){var b=tl.getBoundingClientRect(),p=(window.innerHeight*0.6-b.top)/b.height;tl.style.setProperty("--p",Math.max(0,Math.min(1,p)).toFixed(3));}
+  }
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  window.addEventListener("resize",onScroll);
+  onScroll();
 })();
 </script>
 </body>
